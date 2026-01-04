@@ -26,7 +26,7 @@ async function loadRelatedProducts() {
         const productCard = document.createElement("div");
         productCard.classList.add("products-card");
         const formattedPrice =
-          new Intl.NumberFormat("vi-VN").format(product.Price) + " VND";
+          new Intl.NumberFormat("en-US").format(product.Price) + " $";
         let imageUrl = "placeholder.webp";
         try {
           const images = JSON.parse(product.ImageURLs);
@@ -34,11 +34,11 @@ async function loadRelatedProducts() {
             imageUrl = images[0];
           } else {
             console.log(
-              `⚠️ No images in array or not an array, using placeholder`
+              ` No images in array or not an array, using placeholder`
             );
           }
         } catch (e) {
-          console.error("❌ Lỗi phân tích ImageURLs:", e, "Using placeholder");
+          console.error(" Lỗi phân tích ImageURLs:", e, "Using placeholder");
         }
         productCard.innerHTML = `
           <img src="${imageUrl}" alt="${product.ProductName}" />

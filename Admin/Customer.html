@@ -33,22 +33,17 @@
 
         <div class="filter-box">
           <h4>Search</h4>
-          <input type="text" placeholder="By ID, name, or phone number" />
-        </div>
-
-        <div class="filter-box">
-          <h4>Birthday</h4>
-          <input name="birth" placeholder="Dao Van Manh" disabled />
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="By name, or phone number"
+          />
         </div>
       </div>
 
-      <!-- Customer Information -->
       <div class="main-content">
         <div class="header">
           <h2>Customers</h2>
-          <div class="buttons">
-            <button class="add">+ Add Customer</button>
-          </div>
         </div>
 
         <table>
@@ -79,53 +74,19 @@
         </table>
 
         <div class="pagination">
-          <button>&laquo;</button>
+          <button style="color: rgb(192, 192, 192)">&laquo;</button>
           <button class="active">1</button>
-          <button>2</button>
-          <button>3</button>
-          <button>&raquo;</button>
+
+          <button style="color: rgb(192, 192, 192)">&raquo;</button>
         </div>
       </div>
     </div>
 
-    <!-- Add Customer Form -->
-    <div id="addCustomerForm" class="modal">
-      <div class="modal-content">
-        <span class="close"></span>
-        <h2>Add New Customer</h2>
-        <form id="customerForm">
-          <label>Customer ID</label>
-          <input type="text" placeholder="Ex: KH000010" required />
-
-          <label>Customer Name</label>
-          <input type="text" placeholder="Enter customer name" required />
-
-          <label>Phone</label>
-          <input type="text" placeholder="Phone number" required />
-
-          <label>Address</label>
-          <input type="text" placeholder="Address" required />
-
-          <label>Email</label>
-          <input type="email" placeholder="Email address" required />
-
-          <div class="form-buttons">
-            <button type="submit" class="submit-btn" id="close">Save</button>
-            <button type="button" class="cancel-btn">Cancel</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- Edit Customer Form -->
     <div id="UpdateCustomerForm" class="modal">
       <div class="modal-content">
         <span class="close_update"></span>
         <h2>Edit Customer Information</h2>
         <form id="customerForm">
-          <label>Customer ID</label>
-          <input type="text" value="KH000004" required />
-
           <label>Customer Name</label>
           <input type="text" value="Dao Van Manh" required />
 
@@ -142,6 +103,9 @@
           <label>Email</label>
           <input type="email" value="manhvan0902@gmail.com" required />
 
+          <label>CreatedAt</label>
+          <input type="text" value="21/12/2025" disabled />
+
           <div class="form-buttons">
             <button type="submit" class="submit-btn">Save</button>
             <button type="button" class="cancel-btn">Cancel</button>
@@ -149,7 +113,6 @@
         </form>
       </div>
     </div>
-    <script src="Customer.js"></script>
     <script src="Customer_API.js"></script>
   </body>
 </html>

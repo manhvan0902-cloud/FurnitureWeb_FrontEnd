@@ -46,9 +46,9 @@ function updateProductHTML(product) {
   const formatCurrency = (amount) => {
     const number = parseFloat(String(amount).replace(/,/g, ""));
     if (isNaN(number)) return String(amount);
-    return new Intl.NumberFormat("vi-VN", {
+    return new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency: "VND",
+      currency: "USD",
     }).format(number);
   };
   const productInfo = document.querySelector(".product-info");

@@ -1,7 +1,7 @@
 // Hàm tiện ích để định dạng tiền tệ Việt Nam Đồng (VND)
-function formatVND(amount) {
-  if (typeof amount !== "number") return "0 VND";
-  return amount.toLocaleString("vi-VN") + " VND";
+function formatUSD(amount) {
+  if (typeof amount !== "number") return "0$";
+  return amount.toLocaleString("en-US") + " $";
 }
 
 // A. Hiển thị chi tiết sản phẩm
@@ -22,7 +22,7 @@ function displayOrderItems(items) {
                 <p style="font-size: 17px; font-weight: 600">${
                   item.productName
                 }</p>
-                <span style="font-size: 14px">Prize: ${formatVND(
+                <span style="font-size: 14px">Prize: ${formatUSD(
                   item.price
                 )}</span>
                 <br>
@@ -35,14 +35,13 @@ function displayOrderItems(items) {
 
 // B. Hiển thị tổng kết đơn hàng
 function displaySummary(data) {
-  document.getElementById("subtotal").textContent = formatVND(data.subtotal);
-  document.getElementById("shippingFee").textContent = formatVND(
+  document.getElementById("subtotal").textContent = formatUSD(data.subtotal);
+  document.getElementById("shippingFee").textContent = formatUSD(
     data.shippingFee
   );
-  document.getElementById("total").textContent = formatVND(data.totalAmount);
+  document.getElementById("total").textContent = formatUSD(data.totalAmount);
 }
 
-// C. Hàm chính: Lấy dữ liệu API
 async function fetchCartInfo() {
   const apiURL = "http://localhost:3000/api/checkout/inf";
 
@@ -68,7 +67,6 @@ async function fetchCartInfo() {
 
     const cartData = await response.json();
 
-    //  Lấy đối tượng data chứa thông tin giỏ hàng
     const apiData = cartData.data;
 
     displayOrderItems(apiData.cartItems || []);
@@ -81,19 +79,13 @@ async function fetchCartInfo() {
 
 // Tải dữ liệu khi DOM đã sẵn sàng
 document.addEventListener("DOMContentLoaded", fetchCartInfo);
-//
-//
-//
-//
-//
-// D. Thu thập và Gửi đơn hàng
 
+// D. Thu thập và Gửi đơn hàng
 async function placeOrder(event) {
   const apiURL = "http://localhost:3000/api/checkout/place-order";
 
   const authToken = localStorage.getItem("token");
 
-  // 1. Thu thập dữ liệu từ Form
   const fullName = document.getElementById("fullName").value;
   const address = document.getElementById("address").value;
   const phone = document.getElementById("phone").value;
@@ -118,12 +110,10 @@ async function placeOrder(event) {
   };
 
   try {
-    // Vô hiệu hóa nút để tránh gửi nhiều lần
     const orderBtn = document.getElementById("placeOrderBtn");
     orderBtn.disabled = true;
     orderBtn.textContent = "Processing....";
 
-    // 2. Gửi yêu cầu POST
     const response = await fetch(apiURL, {
       method: "POST",
       headers: {
@@ -133,7 +123,6 @@ async function placeOrder(event) {
       body: JSON.stringify(orderPayload),
     });
 
-    // 3. Xử lý phản hồi
     if (response.ok) {
       const result = await response.json();
       window.location.href = "Completed.html";
@@ -153,7 +142,6 @@ async function placeOrder(event) {
   }
 }
 
-// E. Gắn sự kiện vào nút
 document.addEventListener("DOMContentLoaded", () => {
   fetchCartInfo();
 

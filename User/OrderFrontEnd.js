@@ -1,12 +1,9 @@
-// OrderFrontEnd.js
-
 document.addEventListener("DOMContentLoaded", () => {
-  // ... (Giữ nguyên hàm formatCurrency và renderOrders) ...
   function formatCurrency(amount) {
     if (typeof amount !== "number") {
       amount = parseFloat(amount);
     }
-    return amount.toLocaleString("vi-VN", { minimumFractionDigits: 0 });
+    return amount.toLocaleString("en-US", { minimumFractionDigits: 0 });
   }
 
   function renderOrders(orders, tableBody) {
@@ -17,24 +14,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 <td><a href="View_Order_Detail.html?orderId=${order.OrderID}">${order.OrderID}</a></td>
                 <td>${order.Date}</td>
                 <td>${order.Address}</td>
-                <td>${order.OrderValue} VNĐ</td>
+                <td>${order.OrderValue} $</td>
                 <td>${order.PaymentStatus}</td>
                 <td>${order.ShippingStatus}</td>
             `;
     });
   }
 
-  // Hàm MỚI: Hiển thị tên người dùng
   function displayUserName() {
     const userSpan = document.querySelector(".sidebar p span");
-    const userDataString = localStorage.getItem("user"); // Lấy dữ liệu user object từ key 'user'
+    const userDataString = localStorage.getItem("user");
 
     if (userSpan && userDataString) {
       try {
-        // Parse chuỗi JSON thành object
         const userData = JSON.parse(userDataString);
 
-        // Lấy FullName và cập nhật vào giao diện
         if (userData && userData.FullName) {
           userSpan.textContent = userData.FullName + "!";
         }
@@ -44,7 +38,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 2. Hàm chính để lấy và hiển thị đơn hàng
   async function loadMyOrders() {
     const tableElement = document.querySelector(".content table");
 
@@ -61,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     tableBody.innerHTML = `<tr><td colspan="6" style="text-align: center;">Đang tải đơn hàng...</td></tr>`;
 
-    const token = localStorage.getItem("token"); // Đã dùng key "token"
+    const token = localStorage.getItem("token");
 
     if (!token) {
       tableBody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: red;">Bạn chưa đăng nhập.</td></tr>`;
@@ -99,7 +92,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 4. Kích hoạt cả hai hàm khi DOM đã tải xong
-  displayUserName(); // Hiển thị tên người dùng trước
-  loadMyOrders(); // Sau đó tải đơn hàng
+  displayUserName();
+  loadMyOrders();
 });

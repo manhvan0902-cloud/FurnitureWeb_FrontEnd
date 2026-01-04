@@ -27,23 +27,30 @@
       <div class="sidebar">
         <div class="filter-box">
           <h4>Search</h4>
-          <input type="text" placeholder="By ID, name, or phone number" />
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="By ID, name, or phone number"
+          />
         </div>
 
         <div class="filter-box">
           <h4>Date</h4>
           <p>From:</p>
-          <input type="date" />
+          <input type="date" id="dateFrom" />
           <p>To:</p>
-          <input type="date" />
+          <input type="date" id="dateTo" />
         </div>
 
         <div class="filter-box">
           <h4>Status</h4>
-          <ul>
-            <li><input type="Checkbox" />Pending</li>
-            <li><input type="Checkbox" />Shipping</li>
-            <li><input type="Checkbox" />Completed</li>
+          <ul id="statusFilterList">
+            <li><input type="checkbox" value="Pending" />Pending</li>
+            <li><input type="checkbox" value="Confirmed" />Confirmed</li>
+            <li><input type="checkbox" value="Shipping" />Shipping</li>
+            <li><input type="checkbox" value="Completed" />Completed</li>
+            <li><input type="checkbox" value="Cancelled" />Cancelled</li>
+            <li><input type="checkbox" value="Returned" />Returned</li>
           </ul>
         </div>
       </div>
@@ -80,8 +87,6 @@
                 <a href="Orders_Detail_Admin.html"
                   ><i class="fa-solid fa-pen-to-square" id="Update"></i
                 ></a>
-                &nbsp;&nbsp;&nbsp;
-                <i class="fa-solid fa-trash" id="Delete"></i>
               </td>
             </tr>
           </tbody>

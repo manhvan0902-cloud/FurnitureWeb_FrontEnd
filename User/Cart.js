@@ -195,7 +195,7 @@ function formatPrice(price) {
   if (typeof price !== "number") {
     price = parseFloat(price) || 0;
   }
-  return price.toLocaleString("vi-VN") + "VND";
+  return price.toLocaleString("en-US") + " $";
 }
 
 window.updateQuantity = updateQuantity;

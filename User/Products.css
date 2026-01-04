@@ -218,3 +218,40 @@ body {
   transform: scale(1.2);
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
 }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 30px;
+  gap: 5px;
+}
+
+.pagination button {
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  background-color: #fff;
+  color: #333;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.pagination button:hover {
+  background-color: #f0f0f0;
+  border-color: #ccc;
+}
+
+.pagination button.active {
+  background-color: #008000;
+  color: #fff;
+  border-color: #008000;
+}
+
+.pagination button:disabled {
+  background-color: #f9f9f9;
+  color: #ccc;
+  cursor: not-allowed;
+  border-color: #eee;
+}

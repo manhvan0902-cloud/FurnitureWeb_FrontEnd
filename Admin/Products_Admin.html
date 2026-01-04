@@ -27,24 +27,101 @@
       <div class="sidebar">
         <div class="filter-box">
           <h4>Search</h4>
-          <input type="text" placeholder="By product code, name" />
+          <input
+            type="text"
+            id="search-input"
+            placeholder="By product code, name"
+          />
         </div>
 
-        <div class="filter-box">
+        <div class="filter-box" id="category-filters">
           <h4>Product Type</h4>
-          <label><input type="checkbox" /> Table</label>
-          <label><input type="checkbox" /> Chair</label>
-          <label><input type="checkbox" /> Cabinet</label>
-          <label><input type="checkbox" /> Bed</label>
-          <label><input type="checkbox" /> Combo</label>
+          <label
+            ><input type="checkbox" class="filter-category" value="Sofa" />
+            Sofa</label
+          >
+          <label
+            ><input type="checkbox" class="filter-category" value="Dresser" />
+            Dresser</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              class="filter-category"
+              value="NightStand"
+            />
+            Nightstands</label
+          >
+          <label
+            ><input type="checkbox" class="filter-category" value="Bed" />
+            Bed</label
+          >
+          <label
+            ><input type="checkbox" class="filter-category" value="Bookcase" />
+            Bookcase</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              class="filter-category"
+              value="BeanBag Chair"
+            />
+            BeanBag Chair</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              class="filter-category"
+              value="Dining Table"
+            />
+            Dining tables
+          </label>
+          <label
+            ><input
+              type="checkbox"
+              class="filter-category"
+              value="Dining Chair"
+            />
+            Dining Chair</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              class="filter-category"
+              value="Bar & Kitchen"
+            />
+            Bar&Kitchen</label
+          >
+          <label
+            ><input type="checkbox" class="filter-category" value="Desks" />
+            Desks</label
+          >
+          <label
+            ><input
+              type="checkbox"
+              class="filter-category"
+              value="Desk Chair"
+            />
+            Desk Chair</label
+          >
+          <label
+            ><input type="checkbox" class="filter-category" value="TV Shelf" />
+            TV Shelf</label
+          >
         </div>
 
         <div class="filter-box">
           <h4>Stock</h4>
-          <label><input type="radio" name="stock" checked /> All</label>
-          <label><input type="radio" name="stock" /> Low stock</label>
-          <label><input type="radio" name="stock" /> In stock</label>
-          <label><input type="radio" name="stock" /> Out of stock</label>
+          <label
+            ><input type="radio" name="stock" value="all" checked /> All
+            product</label
+          >
+          <label
+            ><input type="radio" name="stock" value="low" /> Low stock</label
+          >
+          <label
+            ><input type="radio" name="stock" value="out" /> Out of stock</label
+          >
         </div>
       </div>
 
@@ -89,13 +166,7 @@
         </table>
 
         <!-- Pagination -->
-        <div class="pagination">
-          <button>&laquo;</button>
-          <button class="active">1</button>
-          <button>2</button>
-          <button>3</button>
-          <button>&raquo;</button>
-        </div>
+        <div class="pagination"></div>
       </div>
     </div>
 

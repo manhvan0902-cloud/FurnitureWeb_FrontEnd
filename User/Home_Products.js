@@ -23,10 +23,10 @@ function formatPrice(price) {
     if (isNaN(priceNumber)) {
       return price + " VND";
     }
-    const formatted = priceNumber.toLocaleString("vi-VN") + " VND";
+    const formatted = priceNumber.toLocaleString("en-US") + " $";
     return formatted;
   } catch (e) {
-    return price + " VND";
+    return price + " $";
   }
 }
 
@@ -64,6 +64,9 @@ function createProductHTML(product, isDetailPage = false) {
            onerror="handleImageError(this, ${JSON.stringify(testPaths)})" />
       <h3>${product.ProductName}</h3>
       <p class="price">${priceHTML}</p>
+      <p style="font-size: 13px; color: black; font-weight: 300; margin-bottom: 20px;">Color: ${
+        product.Color
+      }</p>
     </div>
   `;
   if (isDetailPage) {

@@ -41,7 +41,7 @@ function createProductCard(product) {
     console.warn("Lỗi parse ảnh:", e);
   }
   function formatPrice(price) {
-    return new Intl.NumberFormat("vi-VN").format(price);
+    return new Intl.NumberFormat("en-US").format(price);
   }
 
   card.innerHTML = `
@@ -52,9 +52,9 @@ function createProductCard(product) {
     <div class="product-info">
       <div class="product-name">${product.ProductName}</div>
       <div class="price-container">
-        <div class="price">${formatPrice(product.Price)} VND</div>
+        <div class="price">${formatPrice(product.Price)} USD</div>
       </div>
-      <div style="color: #383838ff; font-size:13px; font-weight: bold; margin-top:5px">
+      <div style="color: #000000ff; font-size:13px; font-weight: 350; margin-bottom:5px">
         Color: ${product.Color || "Standard"}
       </div>
     </div>
@@ -76,7 +76,6 @@ async function fetchSearchResults() {
     const result = await response.json();
 
     if (result.success) {
-      // Lưu dữ liệu gốc vào biến Global để file Filter sử dụng
       window.allProducts = result.data;
       window.displayProducts(window.allProducts);
       const pageTitle = document.getElementById("page-title");

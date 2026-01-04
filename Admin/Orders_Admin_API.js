@@ -1,77 +1,12 @@
 const API_URL = "http://localhost:3000/api/admin/allOrders";
+let allOrdersData = [];
 
 function formatDate(dateString) {
+  if (!dateString) return "";
   const date = new Date(dateString);
-  return date.toLocaleDateString("vi-VN");
+  return date.toLocaleDateString("en-US");
 }
-//1.dsach order
-async function fetchOrders() {
-  try {
-    const token = localStorage.getItem("token");
-    if (!token) {
-      alert("Bạn chưa đăng nhập! Vui lòng đăng nhập lại.");
-      window.location.href = "DangNhap.html";
-      return;
-    }
-    const response = await fetch(API_URL, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    if (response.status === 401 || response.status === 403) {
-      alert("Phiên đăng nhập hết hạn.");
-      localStorage.removeItem("token");
-      window.location.href = "DangNhap.html";
-      return;
-    }
 
-    const result = await response.json();
-
-    if (result.success) {
-      const orders = result.data;
-      const tableBody = document.querySelector("table tbody");
-
-      tableBody.innerHTML = "";
-      if (orders.length === 0) {
-        tableBody.innerHTML =
-          "<tr><td colspan='8' style='text-align:center'>No orders received.</td></tr>";
-        return;
-      }
-      orders.forEach((order) => {
-        const row = document.createElement("tr");
-        row.innerHTML = `
-            <td class="pointer" onclick="showOrderDetail(${order.OrderId})">${
-          order.OrderCode
-        }</td>
-            <td>${order.FullName}</td>
-            <td>${formatDate(order.OrderDate)}</td>
-            <td>${order.Phone}</td>
-            <td>${order.ShippingAddress}</td>
-            <td>${order.TotalAmount} VND</td>
-            <td><span class="status-badge ${getStatusClass(order.Status)}">${
-          order.Status
-        }</span></td>
-            <td class="icon">
-                <a href="Orders_Detail_Admin.html?id=${order.OrderId}">
-                    <i class="fa-solid fa-pen-to-square" id="Update"></i>
-                </a>
-                &nbsp;&nbsp;&nbsp;
-                <i class="fa-solid fa-trash" onclick="deleteOrder(${
-                  order.OrderId
-                })" id="Delete" style="cursor: pointer;"></i>
-            </td>
-        `;
-        tableBody.appendChild(row);
-      });
-    } else {
-      console.error("Lỗi từ server:", result.message);
-    }
-  } catch (error) {
-    console.error("Lỗi kết nối API:", error);
-  }
-}
 function getStatusClass(status) {
   switch (status) {
     case "Completed":
@@ -84,23 +19,155 @@ function getStatusClass(status) {
       return "status-pending";
     case "Returned":
       return "status-returned";
+    case "Canceled":
+      return "status-canceled";
     default:
       return "";
   }
 }
 
-//2.chi tiết order
-function formatCurrency(value) {
-  if (!value) return "0 VND";
-  if (typeof value === "number") {
-    return new Intl.NumberFormat("vi-VN", {
-      style: "currency",
-      currency: "VND",
-    }).format(value);
+async function fetchOrders() {
+  try {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      alert("Bạn chưa đăng nhập! Vui lòng đăng nhập lại.");
+      window.location.href = "DangNhap.html";
+      return;
+    }
+
+    const response = await fetch(API_URL, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (response.status === 401 || response.status === 403) {
+      alert("Phiên đăng nhập hết hạn.");
+      localStorage.removeItem("token");
+      window.location.href = "DangNhap.html";
+      return;
+    }
+
+    const result = await response.json();
+
+    if (result.success) {
+      allOrdersData = result.data;
+      renderTable(allOrdersData);
+      setupFilterEvents();
+    } else {
+      console.error("Lỗi từ server:", result.message);
+    }
+  } catch (error) {
+    console.error("Lỗi kết nối API:", error);
   }
-  return value + "VND";
 }
 
+function renderTable(orders) {
+  const tableBody = document.querySelector("table tbody");
+  tableBody.innerHTML = "";
+
+  if (!orders || orders.length === 0) {
+    tableBody.innerHTML =
+      "<tr><td colspan='8' style='text-align:center; padding: 20px;'>No matching orders were found.</td></tr>";
+    return;
+  }
+
+  orders.forEach((order) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+        <td class="pointer" onclick="showOrderDetail(${order.OrderId})">
+            ${order.OrderCode}
+        </td>
+        <td>${order.FullName}</td>
+        <td>${formatDate(order.OrderDate)}</td>
+        <td>${order.Phone}</td>
+        <td>${order.ShippingAddress}</td>
+        <td>${order.TotalAmount} $</td>
+        <td><span class="status-badge ${getStatusClass(order.Status)}">${
+      order.Status
+    }</span></td>
+        <td class="icon">
+            <a href="Orders_Detail_Admin.html?id=${order.OrderId}">
+                <i class="fa-solid fa-pen-to-square" id="Update"></i>
+            </a>
+        </td>
+    `;
+    tableBody.appendChild(row);
+  });
+}
+
+//3. lọc order
+function filterOrders() {
+  const searchInput = document.getElementById("searchInput");
+  const searchText = searchInput ? searchInput.value.toLowerCase().trim() : "";
+
+  const dateFromInput = document.getElementById("dateFrom");
+  const dateToInput = document.getElementById("dateTo");
+
+  const dateFrom =
+    dateFromInput && dateFromInput.value ? new Date(dateFromInput.value) : null;
+  const dateTo =
+    dateToInput && dateToInput.value ? new Date(dateToInput.value) : null;
+
+  if (dateTo) {
+    dateTo.setHours(23, 59, 59, 999);
+  }
+  if (dateFrom) {
+    dateFrom.setHours(0, 0, 0, 0);
+  }
+
+  const statusCheckboxes = document.querySelectorAll(
+    "#statusFilterList input[type='checkbox']:checked"
+  );
+  const selectedStatuses = Array.from(statusCheckboxes).map((cb) => cb.value);
+
+  const filteredData = allOrdersData.filter((order) => {
+    const matchSearch =
+      !searchText ||
+      (order.OrderCode && order.OrderCode.toLowerCase().includes(searchText)) ||
+      (order.FullName && order.FullName.toLowerCase().includes(searchText)) ||
+      (order.Phone && order.Phone.includes(searchText));
+
+    let matchDate = true;
+    if (order.OrderDate) {
+      const orderDate = new Date(order.OrderDate);
+      if (dateFrom && orderDate < dateFrom) matchDate = false;
+      if (dateTo && orderDate > dateTo) matchDate = false;
+    }
+
+    let matchStatus = true;
+    if (selectedStatuses.length > 0) {
+      matchStatus = selectedStatuses.includes(order.Status);
+    }
+
+    return matchSearch && matchDate && matchStatus;
+  });
+
+  renderTable(filteredData);
+}
+
+function setupFilterEvents() {
+  const searchInput = document.getElementById("searchInput");
+  if (searchInput) {
+    searchInput.addEventListener("input", filterOrders);
+  }
+
+  const dateFrom = document.getElementById("dateFrom");
+  const dateTo = document.getElementById("dateTo");
+  if (dateFrom) dateFrom.addEventListener("change", filterOrders);
+  if (dateTo) dateTo.addEventListener("change", filterOrders);
+
+  const statusCheckboxes = document.querySelectorAll(
+    "#statusFilterList input[type='checkbox']"
+  );
+  statusCheckboxes.forEach((cb) => {
+    cb.addEventListener("change", filterOrders);
+  });
+}
+
+// 4. chi tiết order
 async function showOrderDetail(orderId) {
   const detailUrl = `http://localhost:3000/api/orders/${orderId}`;
   try {
@@ -116,34 +183,38 @@ async function showOrderDetail(orderId) {
     const result = await response.json();
 
     if (result.success) {
-      const data = result.data;
-      populateModal(data);
+      populateModal(result.data);
       openModal();
     } else {
-      alert("Unable to retrieve order details: " + result.message);
+      alert("Không thể lấy chi tiết đơn hàng: " + result.message);
     }
   } catch (error) {
-    console.error("Error retrieving order details:", error);
+    console.error("Lỗi lấy chi tiết:", error);
   }
 }
+
 function populateModal(data) {
-  document.getElementById("modalOrderId").textContent = data.OrderCode;
+  document.getElementById("modalOrderId").textContent =
+    data.OrderCode || `${data.OrderId}`;
   document.querySelector(".order-info p").textContent =
-    "Date: " + data.OrderDate;
+    "Order date: " + data.OrderDate;
 
   const statusBtn = document.querySelector(".status button");
-  statusBtn.textContent = data.OrderStatus;
-  statusBtn.className = "";
-  statusBtn.classList.add("status-badge", getStatusClass(data.OrderStatus));
+  if (statusBtn) {
+    statusBtn.textContent = data.OrderStatus || data.Status;
+    statusBtn.className =
+      "status-badge " + getStatusClass(data.OrderStatus || data.Status);
+  }
 
-  //Thông tin khách hàng & Giao hàng
   const columns = document.querySelectorAll(".info-column");
 
   if (columns[0]) {
     const infoItem = columns[0].querySelector(".info-item");
     infoItem.innerHTML = `
-            <strong>Customer: ${data.CustomerName}</strong>
-            <p><i class="fa-solid fa-phone"></i> ${data.CustomerPhone}</p>
+            <strong>Khách hàng: ${data.CustomerName || data.FullName}</strong>
+            <p><i class="fa-solid fa-phone"></i> ${
+              data.CustomerPhone || data.Phone
+            }</p>
             <p><i class="fa-solid fa-envelope"></i> ${data.CustomerEmail}</p>
         `;
   }
@@ -151,58 +222,74 @@ function populateModal(data) {
   if (columns[1]) {
     const infoItem = columns[1].querySelector(".info-item");
     infoItem.innerHTML = `
-            <strong>Receiver: ${data.CustomerName}</strong>
-            <p><i class="fa-solid fa-phone"></i> ${data.CustomerPhone}</p>
-            <p><i class="fa-solid fa-location-dot"></i> ${data.ShippingAddress}</p>
+            <strong>Người nhận: ${data.CustomerName || data.FullName}</strong>
+            <p><i class="fa-solid fa-phone"></i> ${
+              data.CustomerPhone || data.Phone
+            }</p>
+            <p><i class="fa-solid fa-location-dot"></i> ${
+              data.ShippingAddress
+            }</p>
         `;
   }
 
   const itemsList = document.querySelector(".items-list");
   const headerRow = itemsList.querySelector(".item-row.header");
   itemsList.innerHTML = "";
-  itemsList.appendChild(headerRow);
+  if (headerRow) itemsList.appendChild(headerRow);
 
-  data.Items.forEach((item) => {
-    const itemRow = document.createElement("div");
-    itemRow.classList.add("item-row");
-    itemRow.innerHTML = `
-            <div class="product-info">
-                <a href="#">
-                    <strong>${item.ProductName}</strong>
-                    <p>Dimension: ${item.Dimensions} </p>
-                    <p>Color: ${item.Color || ""}</p>
-                </a>
-            </div>
-            <span>${formatCurrency(item.UnitPrice)}</span>
-            <span>${item.Quantity}</span>
-            <span>${formatCurrency(item.Subtotal)}</span>
-        `;
-    itemsList.appendChild(itemRow);
-  });
+  if (data.Items && data.Items.length > 0) {
+    data.Items.forEach((item) => {
+      const itemRow = document.createElement("div");
+      itemRow.classList.add("item-row");
+      itemRow.innerHTML = `
+              <div class="product-info">
+                  <a href="#">
+                      <strong>${item.ProductName}</strong>
+                      <p>Dimension: ${item.Dimensions}</p>
+                      <p>Color: ${item.Color}</p>
+                  </a>
+              </div>
+              <span>${item.UnitPrice} $</span>
+              <span>${item.Quantity}</span>
+              <span>${item.Subtotal} $</span>
+          `;
+      itemsList.appendChild(itemRow);
+    });
+  }
 
   const summaryRows = document.querySelectorAll(
     ".payment-summary .summary-row span:last-child"
   );
   if (summaryRows.length >= 3) {
-    summaryRows[0].textContent = formatCurrency(data.Subtotally);
-    summaryRows[1].textContent = formatCurrency(data.ShippingFee);
-    summaryRows[2].innerHTML = `<strong>${formatCurrency(
-      data.TotalAmount
-    )}</strong>`;
+    summaryRows[0].innerHTML = `<p>${data.Subtotally} $</p>`;
+    summaryRows[1].innerHTML = `<p>${data.ShippingFee} $</p>`;
+    summaryRows[2].innerHTML = `<strong>${data.TotalAmount} $</strong>`;
   }
 }
+
 function openModal() {
   const modal = document.getElementById("orderDetailModal");
-  modal.style.display = "block";
+  if (modal) {
+    modal.style.display = "block";
+    document.body.style.overflow = "hidden";
+  }
 }
+
 function closeModal() {
   const modal = document.getElementById("orderDetailModal");
-  modal.style.display = "none";
+  if (modal) {
+    modal.style.display = "none";
+    document.body.style.overflow = "auto";
+  }
 }
+
 document.addEventListener("DOMContentLoaded", () => {
+  fetchOrders();
+
   const closeSpan = document.querySelector(".close");
   const closeBtn = document.querySelector(".btn-close");
   const modal = document.getElementById("orderDetailModal");
+
   if (closeSpan) closeSpan.onclick = closeModal;
   if (closeBtn) closeBtn.onclick = closeModal;
   window.onclick = function (event) {
@@ -211,5 +298,3 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 });
-
-document.addEventListener("DOMContentLoaded", fetchOrders);

@@ -25,7 +25,7 @@ body {
   margin-top: 25px;
   margin-right: 20px;
   border-radius: 10px;
-  height: 505px;
+  height: 571px;
 }
 
 .filter-box {
@@ -458,4 +458,9 @@ tbody tr:hover {
   color: #721c24;
   background-color: #f8d7da;
   border: 1px solid #f5c6cb;
+}
+.status-canceled {
+  color: rgb(74, 0, 0);
+  background-color: #fff3cd;
+  border: 1px solid #fff3cd;
 }

@@ -36,18 +36,18 @@ function applyFilters() {
     filteredResults = filteredResults.filter((product) => {
       const price = parseFloat(product.Price);
       switch (currentFilters.price) {
-        case "under-500":
-          return price < 500000;
-        case "500-1000":
-          return price >= 500000 && price <= 1000000;
-        case "1000-2000":
-          return price >= 1000000 && price <= 2000000;
-        case "2000-3000":
-          return price >= 2000000 && price <= 3000000;
-        case "3000-5000":
-          return price >= 3000000 && price <= 5000000;
-        case "above-5000":
-          return price > 5000000;
+        case "under-100":
+          return price < 100;
+        case "100-250":
+          return price >= 100 && price <= 250;
+        case "250-500":
+          return price >= 250 && price <= 500;
+        case "500-750":
+          return price >= 500 && price <= 750;
+        case "750-1000":
+          return price >= 750 && price <= 1000;
+        case "above-1000":
+          return price > 1000;
         default:
           return true;
       }

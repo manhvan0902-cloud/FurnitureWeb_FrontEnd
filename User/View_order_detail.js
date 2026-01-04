@@ -18,10 +18,7 @@ async function fetchOrderDetail() {
     }
     const fullUrl = `${API_URL}/${orderId}`;
     const authToken = localStorage.getItem("token");
-    if (!authToken) {
-      console.log(" Token mặc định sẽ được dùng:", "YOUR_AUTH_TOKEN_HERE");
-    }
-    const tokenToUse = authToken || "YOUR_AUTH_TOKEN_HERE";
+    const tokenToUse = authToken;
     const requestOptions = {
       method: "GET",
       headers: {
@@ -66,9 +63,6 @@ async function fetchOrderDetail() {
       ).innerHTML = `<tr><td colspan="4" style="color: red;">Data display error: ${renderError.message}</td></tr>`;
     }
   } catch (error) {
-    console.error("Có lỗi xảy ra");
-    console.error(" Error name:", error.name);
-    console.error(" Error message:", error.message);
     console.error(" Error stack:", error.stack);
   } finally {
     console.groupEnd();
@@ -79,8 +73,8 @@ function renderOrderDetail(data) {
   document.getElementById(
     "order-detail-title"
   ).textContent = `View Order Detail`;
-  document.getElementById("shipping").textContent = data.ShippingFee;
-  document.getElementById("final-total").textContent = data.TotalAmount;
+  document.getElementById("shipping").textContent = data.ShippingFee + "$";
+  document.getElementById("final-total").textContent = data.TotalAmount + "$";
   document.getElementById("order-breadcrumb").textContent = `View Order Detail`;
   const tbody = document.getElementById("order-items-body");
   tbody.innerHTML = "";
@@ -116,9 +110,9 @@ function renderOrderDetail(data) {
                   <p style="color: red; font-size: 12px;">(Details cannot be viewed - ID missing)</p>
               </div>
           </td>
-          <td>${item.UnitPrice || "N/A"}</td>
-          <td>${item.Quantity || "N/A"}</td>
-          <td>${item.Subtotal || "N/A"}</td>
+          <td>${item.UnitPrice}$</td>
+          <td>${item.Quantity}</td>
+          <td>${item.Subtotal}$</td>
         `;
         tbody.appendChild(row);
         return;
@@ -147,9 +141,9 @@ function renderOrderDetail(data) {
               </div>
               </a>
           </td>
-          <td>${item.UnitPrice}</td>
+          <td>${item.UnitPrice}$</td>
           <td>${item.Quantity}</td>
-          <td>${item.Subtotal}</td>
+          <td>${item.Subtotal}$</td>
       `;
       tbody.appendChild(row);
     });
