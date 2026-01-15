@@ -206,9 +206,9 @@ function renderRevenueChart(labels, data) {
           callbacks: {
             label: function (context) {
               let value = context.parsed.y;
-              return new Intl.NumberFormat("vi-VN", {
+              return new Intl.NumberFormat("en-US", {
                 style: "currency",
-                currency: "VND",
+                currency: "USD",
               }).format(value);
             },
           },

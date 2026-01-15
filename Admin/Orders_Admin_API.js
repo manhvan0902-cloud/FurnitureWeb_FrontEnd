@@ -1,5 +1,10 @@
 const API_URL = "http://localhost:3000/api/admin/allOrders";
 let allOrdersData = [];
+let currentFilteredOrders = [];
+
+// Thêm biến phân trang
+const ITEMS_PER_PAGE = 12; // 10 đơn hàng mỗi trang
+let currentPage = 1;
 
 function formatDate(dateString) {
   if (!dateString) return "";
@@ -54,7 +59,8 @@ async function fetchOrders() {
 
     if (result.success) {
       allOrdersData = result.data;
-      renderTable(allOrdersData);
+      currentFilteredOrders = allOrdersData;
+      renderPaginatedTable();
       setupFilterEvents();
     } else {
       console.error("Lỗi từ server:", result.message);
@@ -64,6 +70,18 @@ async function fetchOrders() {
   }
 }
 
+// Hàm hiển thị bảng với phân trang
+function renderPaginatedTable() {
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = startIndex + ITEMS_PER_PAGE;
+
+  const ordersToShow = currentFilteredOrders.slice(startIndex, endIndex);
+
+  renderTable(ordersToShow);
+  renderPaginationControls();
+}
+
+// Hàm render bảng
 function renderTable(orders) {
   const tableBody = document.querySelector("table tbody");
   tableBody.innerHTML = "";
@@ -96,6 +114,104 @@ function renderTable(orders) {
     `;
     tableBody.appendChild(row);
   });
+}
+
+// Hàm render điều khiển phân trang
+function renderPaginationControls() {
+  const paginationContainer = document.querySelector(".pagination");
+  if (!paginationContainer) return;
+
+  const totalPages = Math.ceil(currentFilteredOrders.length / ITEMS_PER_PAGE);
+  paginationContainer.innerHTML = "";
+
+  if (totalPages <= 0) return;
+
+  // Nút Previous
+  const prevBtn = document.createElement("button");
+  prevBtn.innerHTML = "&laquo;";
+  if (currentPage === 1) {
+    prevBtn.disabled = true;
+  } else {
+    prevBtn.onclick = () => {
+      currentPage--;
+      renderPaginatedTable();
+    };
+  }
+  paginationContainer.appendChild(prevBtn);
+
+  // Hiển thị các nút trang
+  const maxVisiblePages = 5; // Số trang tối đa hiển thị
+  let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+  let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+  if (endPage - startPage + 1 < maxVisiblePages) {
+    startPage = Math.max(1, endPage - maxVisiblePages + 1);
+  }
+
+  // Nút trang đầu tiên nếu không phải trang 1
+  if (startPage > 1) {
+    const firstBtn = document.createElement("button");
+    firstBtn.textContent = "1";
+    firstBtn.onclick = () => {
+      currentPage = 1;
+      renderPaginatedTable();
+    };
+    paginationContainer.appendChild(firstBtn);
+
+    if (startPage > 2) {
+      const ellipsis = document.createElement("span");
+      ellipsis.textContent = "...";
+      ellipsis.style.padding = "4px 10px";
+      paginationContainer.appendChild(ellipsis);
+    }
+  }
+
+  // Các nút trang
+  for (let i = startPage; i <= endPage; i++) {
+    const pageBtn = document.createElement("button");
+    pageBtn.textContent = i;
+
+    if (i === currentPage) {
+      pageBtn.classList.add("active");
+    }
+
+    pageBtn.onclick = () => {
+      currentPage = i;
+      renderPaginatedTable();
+    };
+    paginationContainer.appendChild(pageBtn);
+  }
+
+  // Nút trang cuối cùng nếu không phải trang cuối
+  if (endPage < totalPages) {
+    if (endPage < totalPages - 1) {
+      const ellipsis = document.createElement("span");
+      ellipsis.textContent = "...";
+      ellipsis.style.padding = "4px 10px";
+      paginationContainer.appendChild(ellipsis);
+    }
+
+    const lastBtn = document.createElement("button");
+    lastBtn.textContent = totalPages;
+    lastBtn.onclick = () => {
+      currentPage = totalPages;
+      renderPaginatedTable();
+    };
+    paginationContainer.appendChild(lastBtn);
+  }
+
+  // Nút Next
+  const nextBtn = document.createElement("button");
+  nextBtn.innerHTML = "&raquo;";
+  if (currentPage === totalPages) {
+    nextBtn.disabled = true;
+  } else {
+    nextBtn.onclick = () => {
+      currentPage++;
+      renderPaginatedTable();
+    };
+  }
+  paginationContainer.appendChild(nextBtn);
 }
 
 //3. lọc order
@@ -145,7 +261,9 @@ function filterOrders() {
     return matchSearch && matchDate && matchStatus;
   });
 
-  renderTable(filteredData);
+  currentFilteredOrders = filteredData;
+  currentPage = 1; // Reset về trang đầu tiên khi lọc
+  renderPaginatedTable();
 }
 
 function setupFilterEvents() {
@@ -211,7 +329,7 @@ function populateModal(data) {
   if (columns[0]) {
     const infoItem = columns[0].querySelector(".info-item");
     infoItem.innerHTML = `
-            <strong>Khách hàng: ${data.CustomerName || data.FullName}</strong>
+            <strong>Customer: ${data.CustomerName || data.FullName}</strong>
             <p><i class="fa-solid fa-phone"></i> ${
               data.CustomerPhone || data.Phone
             }</p>
@@ -222,7 +340,7 @@ function populateModal(data) {
   if (columns[1]) {
     const infoItem = columns[1].querySelector(".info-item");
     infoItem.innerHTML = `
-            <strong>Người nhận: ${data.CustomerName || data.FullName}</strong>
+            <strong>Receiver: ${data.CustomerName || data.FullName}</strong>
             <p><i class="fa-solid fa-phone"></i> ${
               data.CustomerPhone || data.Phone
             }</p>

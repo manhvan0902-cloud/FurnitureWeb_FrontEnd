@@ -81,7 +81,7 @@ function renderOrderItems(items) {
 
   if (!items || items.length === 0) {
     tbody.innerHTML =
-      "<tr><td colspan='6' style='text-align:center'>Không có sản phẩm nào</td></tr>";
+      "<tr><td colspan='6' style='text-align:center'>No products</td></tr>";
     return;
   }
 
@@ -94,10 +94,10 @@ function renderOrderItems(items) {
 
     const row = `
             <tr>
-                <td>${item.ProductID || "N/A"}</td>
-                <td>${item.ProductName || "Sản phẩm"}</td>
+                <td>${item.ProductID}</td>
+                <td>${item.ProductName}</td>
                 <td style="text-align: center;">${quantity}</td>
-                <td style="text-align: center;">${item.Color || "-"}</td>
+                <td style="text-align: center;">${item.Color}</td>
                 <td>${item.UnitPrice}$</td>
                 <td>${item.Subtotal}$</td>
             </tr>
@@ -116,15 +116,15 @@ function renderPaymentSummary(data) {
 
   summaryContainer.innerHTML = `
       <div class="summary-row">
-          <span>Tạm tính:</span>
+          <span>Subtotal:</span>
           <span>${subTotal} $</span>
       </div>
       <div class="summary-row">
-          <span>Phí vận chuyển:</span>
+          <span>ShippingFee:</span>
           <span>${shippingFee}$</span>
       </div>
       <div class="summary-row total">
-          <span><strong>Tổng cộng:</strong></span>
+          <span><strong>Total:</strong></span>
           <span><strong>${totalAmount}$</strong></span>
       </div>
   `;
@@ -158,13 +158,13 @@ async function updateOrder() {
     const result = await response.json();
 
     if (response.ok) {
-      alert("Cập nhật đơn hàng thành công!");
+      alert("Order updated successfully.!");
       window.location.href = "Orders_Admin.html";
     } else {
-      alert("Cập nhật thất bại: " + (result.message || "Lỗi không xác định"));
+      alert("Update failed: " + (result.message || "Unknown error"));
     }
   } catch (error) {
-    alert("Lỗi kết nối Server khi cập nhật.");
+    alert("Server connection error during update.");
   }
 }
 

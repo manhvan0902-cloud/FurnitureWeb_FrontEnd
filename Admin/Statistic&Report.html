@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Báo cáo & Thống kê</title>
+    <title>Statistics & Reports</title>
     <link rel="stylesheet" href="Statistic&Report.css" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </head>
@@ -19,60 +19,58 @@
     </script>
 
     <div class="report-wrapper">
-      <!-- ===== THANH BÊN ===== -->
+      <!-- ===== SIDEBAR ===== -->
       <aside class="sidebar">
-        <h3 class="sb-title">Tìm Kiếm</h3>
+        <h3 class="sb-title">Search</h3>
 
         <div class="filter-box">
-          <h4>Khoảng thời gian</h4>
-          <label>Từ</label>
+          <h4>Time Range</h4>
+          <label>From</label>
           <input id="dateFrom" type="date" />
-          <label>Đến</label>
+          <label>To</label>
           <input id="dateTo" type="date" />
         </div>
 
         <div class="filter-box">
-          <h4>Khoảng thời gian nhanh</h4>
+          <h4>Quick Time Range</h4>
           <div class="quick-buttons">
-            <button data-range="7">7 ngày qua</button>
-            <button data-range="30">30 ngày qua</button>
-            <button data-range="90">90 ngày qua</button>
+            <button data-range="7">Last 7 days</button>
+            <button data-range="30">Last 30 days</button>
+            <button data-range="90">Last 90 days</button>
           </div>
         </div>
 
         <div class="nav-box">
-          <h3 class="sb-title">Mục</h3>
+          <h3 class="sb-title">Sections</h3>
           <nav>
-            <a class="nav-item active" data-target="kpi-section">Tổng quan</a>
+            <a class="nav-item active" data-target="kpi-section">Overview</a>
             <a class="nav-item" data-target="revenue-section"
-              >Doanh thu theo thời gian</a
+              >Revenue Over Time</a
             >
             <a class="nav-item" data-target="orders-section"
-              >Đơn hàng theo thời gian</a
+              >Orders Over Time</a
             >
-
-            <a class="nav-item" data-target="customers-section"
-              >Khách hàng hàng đầu</a
-            >
-
+            <!-- <a class="nav-item" data-target="customers-section"
+              >Top Customers</a
+            > -->
             <a class="nav-item" data-target="inventory-section"
-              >Đơn hàng gần đây</a
+              >Recent Orders</a
             >
           </nav>
         </div>
       </aside>
 
-      <!-- ===== NỘI DUNG CHÍNH ===== -->
+      <!-- ===== MAIN CONTENT ===== -->
       <main class="page">
         <header class="page-header">
-          <h1>Báo cáo & Thống kê</h1>
+          <h1>Statistics & Reports</h1>
         </header>
 
-        <!-- Hàng KPI -->
+        <!-- KPI Row -->
         <section id="kpi-section" class="kpi-row">
           <div class="kpi card" id="kpi-revenue">
             <div>
-              <div class="label">Doanh thu</div>
+              <div class="label">Revenue</div>
               <div class="value" id="kpiRevVal">0 VND</div>
             </div>
             <div class="icon">💰</div>
@@ -80,7 +78,7 @@
 
           <div class="kpi card" id="kpi-orders">
             <div>
-              <div class="label">Đơn hàng</div>
+              <div class="label">Orders</div>
               <div class="value" id="kpiOrdersVal">0</div>
             </div>
             <div class="icon">🧾</div>
@@ -88,37 +86,37 @@
 
           <div class="kpi card" id="kpi-customers">
             <div>
-              <div class="label">Số lượng khách hàng</div>
+              <div class="label">Number of Customers</div>
               <div class="value" id="kpiCustVal">0</div>
             </div>
             <div class="icon">👥</div>
           </div>
         </section>
 
-        <!-- Biểu đồ -->
+        <!-- Charts -->
         <section class="grid-2">
           <div id="revenue-section" class="panel card">
-            <h3>Doanh thu theo thời gian</h3>
+            <h3>Revenue Over Time</h3>
             <div style="position: relative; height: 400px; width: 100%">
               <canvas id="chartRevenue"></canvas>
             </div>
           </div>
 
           <div id="orders-section" class="panel card">
-            <h3>Đơn hàng theo thời gian</h3>
+            <h3>Orders Over Time</h3>
             <div style="position: relative; height: 400px; width: 100%">
               <canvas id="chartOrders"></canvas>
             </div>
           </div>
         </section>
 
-        <section id="customers-section" class="panel card">
-          <h3>Khách hàng hàng đầu</h3>
+        <!-- <section id="customers-section" class="panel card">
+          <h3>Top Customers</h3>
           <div id="topCustomers" class="list"></div>
-        </section>
+        </section> -->
 
         <section class="panel card order" id="inventory-section">
-          <h3>Đơn hàng gần đây</h3>
+          <h3>Recent Orders</h3>
           <table id="recentOrders" class="table">
             <thead>
               <tr>

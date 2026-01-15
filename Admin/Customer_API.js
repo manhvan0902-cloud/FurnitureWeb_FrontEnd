@@ -10,7 +10,7 @@ async function fetchCustomers() {
   const apiUrl = "http://localhost:3000/api/admin/allCustomer";
   const token = localStorage.getItem("token");
   if (!token) {
-    alert("Vui lòng đăng nhập để xem danh sách khách hàng!");
+    alert("Please log in to view the customer list!");
     window.location.href = "DangNhap.html";
     return;
   }
@@ -42,7 +42,7 @@ function renderCustomerTable(customers) {
 
   if (customers.length === 0) {
     tableBody.innerHTML =
-      "<tr><td colspan='6' style='text-align:center'>Không có dữ liệu</td></tr>";
+      "<tr><td colspan='6' style='text-align:center'>No data</td></tr>";
     return;
   }
   customers.forEach((customer) => {
@@ -84,7 +84,7 @@ function editCustomer(userId) {
 
 //3. xóa customer
 async function deleteCustomer(id) {
-  if (!confirm("Bạn có chắc chắn muốn xóa khách hàng này không?")) {
+  if (!confirm("Are you sure you want to delete this customer?")) {
     return;
   }
 
@@ -104,15 +104,15 @@ async function deleteCustomer(id) {
     const result = await response.json();
 
     if (result.success) {
-      alert("Thành công: " + result.message);
+      alert("Deleted successfully!");
       allCustomersData = result.data;
       renderCustomerTable(allCustomersData);
     } else {
-      alert("Lỗi: " + (result.message || "Không thể xóa khách hàng"));
+      alert("Lỗi: " + (result.message || "Cannot delete customer"));
     }
   } catch (error) {
     console.error("Lỗi hệ thống:", error);
-    alert("Lỗi kết nối đến Server khi xóa.");
+    alert("Server connection error while deleting.");
   }
 }
 
@@ -124,7 +124,6 @@ function setupFormSubmit() {
     event.preventDefault();
 
     if (!currentEditingUserId) {
-      alert("Không tìm thấy ID khách hàng cần sửa!");
       return;
     }
 
@@ -153,7 +152,7 @@ function setupFormSubmit() {
       const result = await response.json();
 
       if (result.success) {
-        alert("Cập nhật thành công!");
+        alert("Update successful!");
 
         document.getElementById("UpdateCustomerForm").style.display = "none";
         currentEditingUserId = null;

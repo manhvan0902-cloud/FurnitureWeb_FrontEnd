@@ -222,7 +222,7 @@ tbody tr:hover {
 }
 
 .modal-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #2196f3;
   color: white;
   padding: 1.5rem 2rem;
   display: flex;
@@ -268,7 +268,7 @@ tbody tr:hover {
   color: white;
   width: 150px;
   height: 30px;
-  background-color: #627ae7;
+  background-color: #2196f3;
   border: none;
   border-radius: 6px;
   font-size: 20px;

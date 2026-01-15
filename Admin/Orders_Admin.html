@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Customer List</title>
+    <title>Order Management</title>
     <head>
       <link
         rel="stylesheet"
@@ -45,17 +45,17 @@
         <div class="filter-box">
           <h4>Status</h4>
           <ul id="statusFilterList">
-            <li><input type="checkbox" value="Pending" />Pending</li>
-            <li><input type="checkbox" value="Confirmed" />Confirmed</li>
-            <li><input type="checkbox" value="Shipping" />Shipping</li>
-            <li><input type="checkbox" value="Completed" />Completed</li>
-            <li><input type="checkbox" value="Cancelled" />Cancelled</li>
-            <li><input type="checkbox" value="Returned" />Returned</li>
+            <li><input type="checkbox" value="Pending" /> Pending</li>
+            <li><input type="checkbox" value="Confirmed" /> Confirmed</li>
+            <li><input type="checkbox" value="Shipping" /> Shipping</li>
+            <li><input type="checkbox" value="Completed" /> Completed</li>
+            <li><input type="checkbox" value="Cancelled" /> Cancelled</li>
+            <li><input type="checkbox" value="Returned" /> Returned</li>
           </ul>
         </div>
       </div>
 
-      <!-- Table Order -->
+      <!-- Order Table -->
       <div class="main-content">
         <div class="header">
           <h2>Orders</h2>
@@ -64,11 +64,11 @@
         <table>
           <thead>
             <tr>
-              <th>OrderCode</th>
-              <th>CustomerName</th>
-              <th>OrderDate</th>
+              <th>Order Code</th>
+              <th>Customer Name</th>
+              <th>Order Date</th>
               <th>Phone</th>
-              <th>ShippingAddress</th>
+              <th>Shipping Address</th>
               <th>Total</th>
               <th>Status</th>
               <th>Action</th>
@@ -80,7 +80,7 @@
               <td>Nguyen Huong Lan</td>
               <td>11/11/2025</td>
               <td>0399065210</td>
-              <td>34 Tran Dai Nghia, Hai Ba Trung, Ha Noi</td>
+              <td>34 Tran Dai Nghia, Hai Ba Trung, Hanoi</td>
               <td>4,750,000₫</td>
               <td>Shipping</td>
               <td class="icon">
@@ -102,19 +102,19 @@
       </div>
     </div>
 
-    <!-- Form xem chi tiết đơn hàng -->
+    <!-- Order Detail Modal -->
     <div id="orderDetailModal" class="modal">
       <div class="modal-content">
         <div class="modal-header">
-          <h2>Chi tiết đơn hàng</h2>
+          <h2>Order Details</h2>
           <span class="close">&times;</span>
         </div>
 
         <div class="order-detail-content">
           <!-- Order Information -->
           <div class="order-info">
-            <h3>Đơn hàng: <span id="modalOrderId">#DH001</span></h3>
-            <p>Ngày: 15/11/2024</p>
+            <h3>Order: <span id="modalOrderId">#DH001</span></h3>
+            <p>Date: 15/11/2024</p>
           </div>
 
           <div class="status">
@@ -126,20 +126,20 @@
           <!-- Customer Information -->
           <div class="info-section">
             <div class="info-column">
-              <h4>THÔNG TIN KHÁCH HÀNG</h4>
+              <h4>CUSTOMER INFORMATION</h4>
               <div class="info-item">
-                <strong>Khách hàng: Nguyễn Văn A</strong>
+                <strong>Customer: Nguyen Van A</strong>
                 <p><i class="fa-solid fa-phone"></i> 0987654321</p>
               </div>
             </div>
             <div class="info-column">
-              <h4>ĐỊA CHỈ GIAO HÀNG</h4>
+              <h4>SHIPPING ADDRESS</h4>
               <div class="info-item">
-                <strong>Người nhận: Nguyễn Văn A</strong>
+                <strong>Recipient: Nguyen Van A</strong>
                 <p><i class="fa-solid fa-phone"></i> 0987654321</p>
                 <p>
-                  <i class="fa-solid fa-location-dot"></i> 123 Đường ABC, Phường
-                  XYZ, Quận 1, TP.HCM
+                  <i class="fa-solid fa-location-dot"></i> 123 ABC Street, XYZ
+                  Ward, District 1, Ho Chi Minh City
                 </p>
               </div>
             </div>
@@ -149,25 +149,25 @@
 
           <!-- Order Items -->
           <div class="order-items">
-            <h4>SẢN PHẨM</h4>
+            <h4>PRODUCTS</h4>
             <div class="items-list">
               <div class="item-row header">
-                <p>Sản phẩm</p>
-                <span>Đơn giá</span>
-                <span>Số lượng</span>
-                <span>Thành tiền</span>
+                <p>Product</p>
+                <span>Unit Price</span>
+                <span>Quantity</span>
+                <span>Amount</span>
               </div>
 
               <div class="item-row">
                 <div class="product-info">
                   <a href="#">
-                    <strong>Ghế sofa</strong>
-                    <p>Màu: Tím</p>
+                    <strong>Sofa</strong>
+                    <p>Color: Purple</p>
                   </a>
                 </div>
-                <span>25.000.000₫</span>
+                <span>25,000,000₫</span>
                 <span>1</span>
-                <span>25.000.000₫</span>
+                <span>25,000,000₫</span>
               </div>
             </div>
           </div>
@@ -177,16 +177,16 @@
           <!-- Payment Summary -->
           <div class="payment-summary">
             <div class="summary-row">
-              <span>Tạm tính:</span>
-              <span>30.000.000₫</span>
+              <span>Subtotal:</span>
+              <span>30,000,000₫</span>
             </div>
             <div class="summary-row">
-              <span>Phí vận chuyển:</span>
+              <span>Shipping Fee:</span>
               <span>0</span>
             </div>
             <div class="summary-row total">
-              <span><strong>Tổng cộng:</strong></span>
-              <span><strong>28.030.000₫</strong></span>
+              <span><strong>Total:</strong></span>
+              <span><strong>28,030,000₫</strong></span>
             </div>
           </div>
 
@@ -194,7 +194,7 @@
 
           <!-- Action Buttons -->
           <div class="action-buttons">
-            <button class="btn-close">Đóng</button>
+            <button class="btn-close">Close</button>
           </div>
         </div>
       </div>

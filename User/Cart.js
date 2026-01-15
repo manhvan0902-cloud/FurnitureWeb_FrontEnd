@@ -71,9 +71,6 @@ function createCartItemRow(item) {
             <button class="remove" onclick="removeItem(${
               item.CartItemID
             })">&times;</button>
-            <img src="${
-              item.ImageURLs ? "1.jpg" : item.ImageURLs.split(",")[1]
-            }" alt="${item.ProductName}" />
             <a href="Product_Detail.html?id=${item.ProductID}">
                 <span>${item.ProductName}</span>
                 <div>

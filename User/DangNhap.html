@@ -72,16 +72,13 @@
         loginForm.addEventListener("submit", async function (e) {
           e.preventDefault();
 
-          // Hiển thị trạng thái loading
           submitBtn.disabled = true;
           submitBtn.textContent = "Đang đăng nhập...";
           loginForm.classList.add("loading");
 
-          // Lấy giá trị từ form
           const email = document.getElementById("email").value;
           const password = document.getElementById("pw").value;
 
-          // Tạo object dữ liệu để gửi đến API
           const loginData = {
             Username: email,
             Password: password,
@@ -103,10 +100,7 @@
             const data = await response.json();
 
             if (response.ok) {
-              // Đăng nhập thành công
               alert(data.message);
-
-              // Lưu token và thông tin user
               localStorage.setItem("token", data.token);
               localStorage.setItem("user", JSON.stringify(data.user));
               localStorage.setItem("role", data.user.Role);
@@ -116,21 +110,14 @@
               } else if (data.user.Role === "Admin") {
                 window.location.href = "../Admin/MainScreen_Admin.html";
               } else {
-                // Mặc định chuyển đến trang chủ nếu role không xác định
                 window.location.href = "Home.html";
               }
             } else {
-              // Đăng nhập thất bại
-              alert(
-                "Đăng nhập thất bại: " +
-                  (data.message || "Vui lòng kiểm tra lại thông tin")
-              );
+              alert("Incorrect username or password");
             }
           } catch (error) {
-            console.error("Lỗi:", error);
             alert("Có lỗi xảy ra khi đăng nhập. Vui lòng thử lại sau.");
           } finally {
-            // Ẩn trạng thái loading
             submitBtn.disabled = false;
             submitBtn.textContent = "Log In";
             loginForm.classList.remove("loading");

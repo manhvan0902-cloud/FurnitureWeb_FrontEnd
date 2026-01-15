@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chi tiết đơn hàng</title>
+    <title>Order Details</title>
 
     <link rel="stylesheet" href="Orders_Detail_Admin.css" />
   </head>
@@ -19,16 +19,16 @@
     </script>
 
     <div class="order-container">
-      <h2>Sửa đơn hàng</h2>
+      <h2>Edit Order</h2>
       <div class="section">
-        <h3>Thông tin đơn hàng</h3>
+        <h3>Order Information</h3>
         <div class="form-row">
           <div class="form-group">
-            <label>Mã đơn hàng</label>
+            <label>Order Code</label>
             <input type="text" id="order-code" />
           </div>
           <div class="form-group">
-            <label>Trạng thái</label>
+            <label>Status</label>
             <select id="order-status">
               <option value="Pending">Pending</option>
               <option value="Confirmed">Confirmed</option>
@@ -41,49 +41,49 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>OrderDate</label>
+            <label>Order Date</label>
             <input type="Date" id="order-date" />
           </div>
           <div class="form-group">
-            <label>Phương thức thanh toán</label>
+            <label>Payment Method</label>
             <select id="payment-method">
-              <option value="Cash">Tiền Mặt</option>
+              <option value="Cash">Cash</option>
             </select>
           </div>
         </div>
       </div>
 
-      <!-- Thông tin giao hàng -->
+      <!-- Delivery Information -->
       <div class="section">
-        <h3>Thông tin giao hàng</h3>
+        <h3>Delivery Information</h3>
         <div class="form-row">
           <div class="form-group">
-            <label>Người nhận</label>
+            <label>Recipient</label>
             <input type="text" id="receiver-name" />
           </div>
           <div class="form-group">
-            <label>Điện thoại</label>
+            <label>Phone</label>
             <input type="text" id="receiver-phone" />
           </div>
           <div class="form-group">
-            <label>Địa chỉ</label>
+            <label>Address</label>
             <input type="text" id="shipping-address" />
           </div>
         </div>
       </div>
 
-      <!-- Danh sách hàng hóa -->
+      <!-- Product List -->
       <div class="section">
-        <h3>Danh sách hàng hóa</h3>
+        <h3>Product List</h3>
         <table>
           <thead>
             <tr>
-              <th>Mã hàng hóa</th>
-              <th>Tên hàng</th>
-              <th>Số lượng</th>
-              <th>Màu</th>
-              <th>Đơn giá</th>
-              <th>Thành tiền</th>
+              <th>Product Code</th>
+              <th>Product Name</th>
+              <th>Quantity</th>
+              <th>Color</th>
+              <th>Unit Price</th>
+              <th>Total</th>
             </tr>
           </thead>
           <tbody id="order-items-body">
@@ -101,24 +101,24 @@
 
       <div class="payment-summary">
         <!-- <div class="summary-row">
-          <span>Tạm tính:</span>
-          <span>30.000.000₫</span>
+          <span>Subtotal:</span>
+          <span>30,000,000₫</span>
         </div>
         <div class="summary-row">
-          <span>Phí vận chuyển:</span>
+          <span>Shipping Fee:</span>
           <span>0</span>
         </div>
         <div class="summary-row total">
-          <span><strong>Tổng cộng:</strong></span>
-          <span><strong>28.030.000₫</strong></span>
+          <span><strong>Total:</strong></span>
+          <span><strong>28,030,000₫</strong></span>
         </div> -->
       </div>
 
-      <!-- Nút hành động -->
+      <!-- Action Buttons -->
       <div class="actions">
-        <button class="save-btn" id="btn-save">Lưu</button>
+        <button class="save-btn" id="btn-save">Save</button>
         <button class="cancel-btn">
-          <a href="Orders_Admin.html">Hủy bỏ</a>
+          <a href="Orders_Admin.html">Cancel</a>
         </button>
       </div>
     </div>
